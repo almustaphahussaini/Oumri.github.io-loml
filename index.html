@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oumri.exe ❤️</title>
+<style>
+:root{--pink:#ff5f9e;--soft:#ffd5e5;--dark:#07030a;--panel:rgba(20,5,16,.82)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;background:var(--dark);color:#fff}
+body{overflow-x:hidden;background:radial-gradient(circle at 50% 0,#56132f 0,#160812 42%,#050207 100%)}
+button,input{font:inherit}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px 16px;position:relative;z-index:2}
+.card{width:min(720px,94vw);padding:32px 22px;border:1px solid rgba(255,170,205,.25);border-radius:30px;background:var(--panel);backdrop-filter:blur(16px);box-shadow:0 25px 90px #000a;text-align:center}
+.hidden{display:none!important}
+.fade{animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2.3rem,9vw,5rem);margin:8px 0 15px}
+h2{font-size:clamp(1.7rem,6vw,3rem)}
+p{line-height:1.8;color:#f8dfe9}
+button{border:0;border-radius:999px;padding:14px 24px;margin:7px;background:var(--pink);color:white;font-weight:bold;cursor:pointer;box-shadow:0 9px 28px #ff5f9e3b;transition:.2s}
+button:hover{transform:translateY(-2px) scale(1.03)}
+.secondary{background:#3a192c}
+input{width:min(450px,90%);padding:15px 20px;border-radius:999px;border:1px solid #9c5573;background:#10060d;color:#fff;text-align:center;outline:none}
+.muted{color:#bd91a5;font-size:.9rem}
+.error{min-height:25px;color:#ff9dbb}
+.big{font-size:5rem;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.progress{height:6px;background:#351322;border-radius:9px;overflow:hidden;margin:22px 0}
+.progress div{height:100%;width:0;background:var(--pink);transition:.5s}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:1px solid #ffffff20}
+.letter{text-align:left;background:#ffffff08;padding:22px;border-radius:20px}
+.letter p{margin:0 0 15px}
+#stars,#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.4)}}
+.heart{position:absolute;bottom:-40px;font-size:20px;animation:float 7s linear forwards;opacity:.8}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+#count{font-size:5rem;font-weight:bold;color:var(--soft)}
+#terminal{font-family:monospace;text-align:left;background:#050305;border:1px solid #3c1a2c;border-radius:18px;padding:18px;color:#ff9cc0;min-height:170px}
+.glow{animation:glow 2s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 25px #ff5f9e}}
+#runaway{position:relative}
+.reveal{font-size:clamp(1.4rem,5vw,2.2rem);color:#ffd5e5}
+
+/* Romantic floral quiz */
+.quiz-garden{
+  position:relative;overflow:hidden;border-radius:30px;
+  background:
+    radial-gradient(circle at 50% 40%,rgba(255,105,160,.16),transparent 42%),
+    linear-gradient(145deg,rgba(70,12,39,.92),rgba(18,4,15,.94));
+  border:1px solid rgba(255,184,210,.35);
+  padding:28px 18px 32px;
+  box-shadow:inset 0 0 55px rgba(255,76,139,.08),0 25px 80px rgba(0,0,0,.5);
+}
+.flower{position:absolute;z-index:0;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35));user-select:none}
+.f1{top:5px;left:7px;font-size:58px;transform:rotate(-18deg)}
+.f2{top:20px;right:4px;font-size:52px;transform:rotate(20deg)}
+.f3{bottom:4px;left:10px;font-size:50px;transform:rotate(14deg)}
+.f4{bottom:0;right:8px;font-size:60px;transform:rotate(-15deg)}
+.vine{position:absolute;font-size:82px;opacity:.72;z-index:0}
+.v1{left:-25px;top:120px;transform:rotate(-25deg)}
+.v2{right:-28px;top:135px;transform:scaleX(-1) rotate(-25deg)}
+.quiz-content{position:relative;z-index:2}
+.chapter{
+  display:inline-block;padding:8px 15px;border-radius:999px;
+  background:rgba(255,126,174,.12);border:1px solid rgba(255,180,210,.22);
+  color:#ffd6e5;font-size:.8rem;letter-spacing:2px;text-transform:uppercase
+}
+.rose-divider{font-size:24px;letter-spacing:5px;margin:10px 0 18px}
+.quiz-question{
+  margin:12px auto 20px;max-width:580px;padding:20px;
+  border-radius:24px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,210,225,.16);
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+.quiz-question h2{margin:5px 0 8px;color:#fff0f6}
+.quiz-answer{
+  display:block;width:min(560px,94%);margin:11px auto;padding:15px 18px;
+  border-radius:18px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,190,215,.2);color:#ffeaf2;
+  text-align:left;box-shadow:none;position:relative;overflow:hidden;
+}
+.quiz-answer:hover{background:rgba(255,91,153,.16);border-color:rgba(255,177,207,.55)}
+.quiz-answer::before{content:"🌹";margin-right:10px}
+.petal{
+  position:fixed;top:-30px;z-index:10;pointer-events:none;
+  animation:petalFall linear forwards;opacity:.9
+}
+@keyframes petalFall{
+  0%{transform:translate3d(0,-30px,0) rotate(0deg)}
+  50%{transform:translate3d(45px,55vh,0) rotate(180deg)}
+  100%{transform:translate3d(-30px,110vh,0) rotate(360deg);opacity:.05}
+}
+.bloom{animation:bloom .7s ease}
+@keyframes bloom{0%{transform:scale(.8);opacity:.3}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+
+
+/* Romantic Love Vault */
+.vault{
+  position:relative;overflow:hidden;padding:34px 20px 38px;border-radius:32px;
+  background:radial-gradient(circle at 50% 35%,rgba(255,90,155,.22),transparent 42%),
+             linear-gradient(145deg,rgba(72,10,40,.95),rgba(14,3,12,.97));
+  border:1px solid rgba(255,188,216,.35);
+  box-shadow:inset 0 0 70px rgba(255,80,145,.1),0 28px 90px #000b;
+}
+.vault-flower{position:absolute;opacity:.9;filter:drop-shadow(0 5px 10px #0008);z-index:0}
+.vf1{top:-3px;left:3px;font-size:68px;transform:rotate(-20deg)}
+.vf2{top:3px;right:0;font-size:62px;transform:rotate(18deg)}
+.vf3{bottom:-8px;left:4px;font-size:64px;transform:rotate(15deg)}
+.vf4{bottom:-6px;right:3px;font-size:70px;transform:rotate(-18deg)}
+.vault-content{position:relative;z-index:2}
+.heart-lock{
+  width:104px;height:104px;margin:0 auto 15px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:48px;
+  background:radial-gradient(circle,#ff8bb7 0,#8b234f 55%,#3b0b25 100%);
+  box-shadow:0 0 45px rgba(255,88,154,.5),inset 0 0 25px #fff3;
+  animation:lockPulse 1.8s infinite;
+}
+@keyframes lockPulse{50%{transform:scale(1.06);box-shadow:0 0 65px rgba(255,88,154,.7),inset 0 0 25px #fff3}}
+.clue{
+  max-width:530px;margin:18px auto;padding:18px;border-radius:22px;
+  background:#ffffff09;border:1px solid #ffd3e522;color:#f9dce8
+}
+.typeclue{min-height:58px}
+.attempt{min-height:26px;color:#ff9fbe;font-size:.92rem}
+.cert{
+  animation:certIn 1s ease;
+}
+@keyframes certIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.crown{font-size:74px;filter:drop-shadow(0 0 18px #ffd76a)}
+
+
+.cat-gif{
+  display:block;width:min(280px,78vw);height:auto;margin:4px auto 16px;
+  border-radius:22px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));
+  border:1px solid rgba(255,190,215,.22);
+}
+.cat-caption{
+  margin:-5px auto 15px;font-size:.88rem;color:#e7b4c7;font-style:italic;
+}
+
+
+/* === Rose Storybook Redesign v2.6 === */
+.rose-bg{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(255,78,143,.18),transparent 38%),linear-gradient(145deg,rgba(58,7,31,.96),rgba(12,2,10,.98));border:1px solid rgba(255,190,215,.34)}
+.rose-corner{position:absolute;z-index:0;pointer-events:none;filter:drop-shadow(0 7px 12px #0008)}
+.rc1{top:-12px;left:-8px;font-size:90px;transform:rotate(-18deg)}.rc2{top:-10px;right:-5px;font-size:84px;transform:rotate(20deg)}.rc3{bottom:-22px;left:-5px;font-size:86px;transform:rotate(15deg)}.rc4{bottom:-18px;right:-4px;font-size:92px;transform:rotate(-17deg)}
+.rose-content{position:relative;z-index:2}.rose-crown{font-size:60px;filter:drop-shadow(0 0 15px #ff6d9e)}.rose-title{text-shadow:0 0 20px rgba(255,100,160,.35)}.rose-rule{font-size:25px;letter-spacing:6px;margin:12px 0;color:#ffabc7}
+.rose-petal{position:fixed;top:-40px;z-index:20;pointer-events:none;animation:roseFall linear forwards;opacity:.9}
+@keyframes roseFall{0%{transform:translateY(-40px) rotate(0deg)}50%{transform:translate(55px,55vh) rotate(180deg)}100%{transform:translate(-35px,110vh) rotate(360deg);opacity:0}}
+.love-loading{min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center}.loading-rose{font-size:82px;animation:rosePulse 1.7s infinite}@keyframes rosePulse{50%{transform:scale(1.08) rotate(3deg)}}
+.loading-line{width:min(420px,82%);height:5px;border-radius:10px;background:#3a1024;overflow:hidden;margin:22px auto}.loading-line div{height:100%;width:0;background:linear-gradient(90deg,#ff6c9e,#ffd0df,#ff6c9e);animation:loadRose 5s forwards}@keyframes loadRose{to{width:100%}}
+.error-seal{display:inline-flex;width:120px;height:120px;border-radius:50%;align-items:center;justify-content:center;font-size:58px;border:2px solid #ff9dbd;background:#ff5f9e12;box-shadow:0 0 45px #ff5f9e40;transform:rotate(-8deg)}
+.error-note{max-width:540px;margin:20px auto;padding:22px;border-radius:25px;background:#fff7fa09;border:1px solid #ffd6e522}
+.memory-book{position:relative;padding:15px 5px 5px}.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:24px 0}
+.memory-card{position:relative;padding:10px 10px 18px;background:#fff8fa;border-radius:4px;color:#5c1937;box-shadow:0 15px 30px #0006;transform:rotate(-2deg);transition:.35s;overflow:visible}.memory-card:nth-child(2){transform:rotate(2deg)}.memory-card:nth-child(3){transform:rotate(1.5deg)}.memory-card:nth-child(4){transform:rotate(-1.5deg)}.memory-card:hover{transform:rotate(0) scale(1.03);z-index:4}.memory-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:2px}.memory-caption{text-align:center;padding-top:11px;font-family:Georgia,serif;font-style:italic}.tape{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:65px;height:21px;background:#f5d7dfaa}.mini-rose{position:absolute;font-size:34px;right:-14px;bottom:-16px;z-index:3}
+.envelope{margin:25px auto 20px;max-width:620px;padding:8px;background:linear-gradient(135deg,#7e2048,#3b0b24);border-radius:24px;box-shadow:0 20px 50px #0007}.letter-paper{position:relative;background:linear-gradient(180deg,#fff8fa,#ffeaf1);color:#5b1936;border-radius:17px;padding:30px 23px;text-align:left;box-shadow:inset 0 0 35px #e8a9bd33}.letter-paper:before,.letter-paper:after{content:"🌹";position:absolute;font-size:42px;opacity:.85}.letter-paper:before{top:8px;left:10px}.letter-paper:after{bottom:5px;right:10px}.letter-paper p{color:#5b1936;line-height:1.9}.letter-greeting{text-align:center;font-size:1.55rem!important;color:#7e2048!important}.signature{text-align:right;font-style:italic;font-size:1.15rem}
+@media(max-width:560px){.memory-grid{gap:12px}.memory-card{padding:7px 7px 13px}.memory-caption{font-size:.82rem}.rose-corner{font-size:65px}}
+
+</style>
+<style id="romantic-redesign">
+:root{
+  --rose:#ff4f81;
+  --deep-rose:#b7184e;
+  --blush:#ffe4ee;
+  --petal:#fff4f8;
+  --gold:#f7c873;
+  --wine:#5b1636;
+  --cream:#fffafc;
+}
+body{
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 20%, rgba(255,192,214,.55) 0 2px, transparent 3px),
+    linear-gradient(135deg,#2a071a,#641535 42%,#240616 100%) !important;
+  background-size: 120px 120px, 170px 170px, auto !important;
+}
+body:before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:9997;
+  background:
+    radial-gradient(ellipse at center, transparent 42%, rgba(10,0,8,.35) 100%);
+}
+body:after{
+  content:"🌹  ❀  ♥  ❀  🌹  ♥  ❀  🌹";
+  position:fixed; left:0; right:0; bottom:7px; text-align:center;
+  font-size:20px; letter-spacing:8px; opacity:.72;
+  pointer-events:none; z-index:9999;
+  text-shadow:0 0 14px rgba(255,100,160,.75);
+}
+.romantic-corner{
+  position:fixed; z-index:9998; pointer-events:none;
+  font-size:28px; opacity:.78;
+  filter:drop-shadow(0 0 8px rgba(255,100,160,.65));
+}
+.rc1{top:14px;left:14px}.rc2{top:14px;right:14px}
+.rc3{bottom:25px;left:14px}.rc4{bottom:25px;right:14px}
+.romantic-card, .card, .panel, .terminal, .quiz-card, .letter, .vault{
+  border-color:rgba(255,145,180,.62) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,220,232,.08),
+    0 18px 55px rgba(0,0,0,.34),
+    0 0 32px rgba(255,66,129,.18) !important;
+}
+button{
+  border-radius:999px !important;
+  box-shadow:0 7px 20px rgba(255,54,120,.22);
+}
+button:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 28px rgba(255,54,120,.35)}
+h1,h2,h3{
+  text-shadow:0 0 20px rgba(255,111,157,.28);
+}
+.rose-divider{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  margin:14px auto 22px; color:#ff9cba; font-size:18px;
+}
+.rose-divider:before,.rose-divider:after{
+  content:""; width:80px; height:1px;
+  background:linear-gradient(90deg,transparent,#ff91b1,transparent);
+}
+.floating-heart{
+  position:fixed; z-index:9998; pointer-events:none;
+  bottom:-40px; font-size:18px; opacity:.8;
+  animation:heartRise linear forwards;
+}
+.floating-petal{
+  position:fixed; z-index:9998; pointer-events:none; top:-35px;
+  font-size:17px; opacity:.8; animation:petalFall linear forwards;
+}
+@keyframes heartRise{
+  0%{transform:translate3d(0,0,0) scale(.7) rotate(0deg);opacity:0}
+  12%{opacity:.85}
+  100%{transform:translate3d(var(--drift),-110vh,0) scale(1.35) rotate(25deg);opacity:0}
+}
+@keyframes petalFall{
+  0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
+  10%{opacity:.85}
+  100%{transform:translate3d(var(--drift),110vh,0) rotate(420deg);opacity:0}
+}
+@media(max-width:600px){
+  body:after{font-size:16px;letter-spacing:4px}
+  .romantic-corner{font-size:22px}
+}
+</style>
+</head>
+<body>
+  <div class="romantic-corner rc1">🌹</div>
+<div class="romantic-corner rc2">🌹</div>
+<div class="romantic-corner rc3">💗</div>
+<div class="romantic-corner rc4">💗</div>
+<script id="romantic-effects">
+(function(){
+  const hearts=["♥","♡","💕","💗","💖","💘","❣"];
+  const petals=["🌹","🌸","🌷","🌺","❀","✿"];
+  function spawn(cls, chars){
+    const e=document.createElement("div");
+    e.className=cls;
+    e.textContent=chars[Math.floor(Math.random()*chars.length)];
+    e.style.left=(Math.random()*100)+"vw";
+    e.style.setProperty("--drift",((Math.random()-.5)*28)+"vw");
+    e.style.animationDuration=(5+Math.random()*7)+"s";
+    e.style.fontSize=(13+Math.random()*15)+"px";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),13000);
+  }
+  setInterval(()=>spawn("floating-heart",hearts),520);
+  setInterval(()=>spawn("floating-petal",petals),760);
+
+  // Gentle sparkle burst when the user clicks/taps.
+  document.addEventListener("click",function(ev){
+    for(let i=0;i<5;i++){
+      const s=document.createElement("span");
+      s.textContent=["♥","✦","❀"][i%3];
+      s.style.cssText=`position:fixed;left:${ev.clientX}px;top:${ev.clientY}px;z-index:10000;pointer-events:none;color:#ff78a4;font-size:${12+Math.random()*10}px;`;
+      document.body.appendChild(s);
+      const x=(Math.random()-.5)*90, y=(Math.random()-.8)*100;
+      s.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},
+                 {transform:`translate(${x}px,${y}px) scale(1.4)`,opacity:0}],
+                {duration:700,easing:"cubic-bezier(.2,.8,.2,1)"});
+      setTimeout(()=>s.remove(),750);
+    }
+  },{passive:true});
+})();
+</script>
+<div id="stars"></div><div id="hearts"></div>
+
+<audio id="music" loop preload="auto">
+  <source src="romantic-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 0: Fake loading -->
+<section class="screen" id="s0">
+ <div class="card fade rose-bg">
+  <span class="rose-corner rc1">🌹</span><span class="rose-corner rc2">🌹</span>
+  <span class="rose-corner rc3">🌹</span><span class="rose-corner rc4">🌹</span>
+  <div class="rose-content love-loading">
+   <div class="loading-rose">🌹</div>
+   <p class="chapter">A little something from Papa</p>
+   <h1 class="rose-title">Preparing your surprise...</h1>
+   <p id="loadText">Gathering roses, memories and a little courage. ❤️</p>
+   <div class="loading-line"><div id="loadFill"></div></div>
+   <p class="muted">Please wait, beautiful...</p>
+  </div>
+ </div>
+</section>
+
+<!-- 1: Fake error -->
+<section class="screen hidden" id="s1">
+ <div class="card fade rose-bg">
+  <span class="rose-corner rc1">🌹</span><span class="rose-corner rc2">🌹</span>
+  <span class="rose-corner rc3">🌹</span><span class="rose-corner rc4">🌹</span>
+  <div class="rose-content">
+   <div class="error-seal">🌹</div>
+   <p class="chapter">Something went wrong...</p>
+   <h1 class="rose-title">404: Surprise Not Found</h1>
+   <div class="error-note">
+    <p><b>😌</b></p>
+    <p class="muted">Some secrets are better to be discovered than to be found.</p>
+   </div>
+   <button onclick="start()"> Try Again 🌹</button>
+  </div>
+ </div>
+</section>
+
+<!-- 2: Private warning -->
+<section class="screen hidden" id="s2">
+ <div class="card fade">
+  <div class="big">⚠️</div>
+  <h2>CONFIDENTIAL WARNING</h2>
+  <p>Before you continue...</p>
+  <p style="font-size:1.25rem"><b>Check your surroundings. 👀</b></p>
+  <p>Make sure nobody is watching your screen.</p>
+  <p class="reveal">The next part is just between you and Papa. ❤️</p>
+  <p class="muted">Are you somewhere private?</p>
+  <button onclick="beginCountdown()">YES, I'M ALONE 🔒</button>
+  <button class="secondary" onclick="lookAgain()">WAIT... LET ME CHECK 👀</button>
+  <p id="privacyMsg" class="muted"></p>
+ </div>
+</section>
+
+<!-- 3: Terminal -->
+<section class="screen hidden" id="s3">
+ <div class="card fade">
+  <h2>🔒 OUMRI.EXE</h2>
+  <div id="terminal"></div>
+  <button id="terminalBtn" class="hidden" onclick="showPasswordVault()">Continue 👀</button>
+ </div>
+</section>
+
+<!-- 4: Romantic secret password vault -->
+<section class="screen hidden" id="s4">
+ <div class="card fade vault">
+  <span class="vault-flower vf1">🌹</span>
+  <span class="vault-flower vf2">🌷</span>
+  <span class="vault-flower vf3">🌸</span>
+  <span class="vault-flower vf4">💐</span>
+
+  <div class="vault-content">
+   <img class="cat-gif" src="funny_cat_vault.gif" alt="Funny animated cat">
+   <p class="cat-caption">The vault guardian is judging your password. 😹</p>
+   <div class="heart-lock">🔐</div>
+   <span class="chapter">The Love Vault</span>
+   <h2>Only you  Can Unlock This My oumri</h2>
+   <p>There is something behind this door that was written especially for you.</p>
+
+   <div class="clue">
+    <p class="muted">Secret clue:</p>
+    <p class="typeclue" id="passwordClue"></p>
+   </div>
+
+   <input id="pass" placeholder="Enter the secret..." autocomplete="off">
+   <p class="attempt" id="err"></p>
+   <button onclick="checkPass()">UNLOCK THE LOVE VAULT 🔑</button>
+   <p class="muted">P.S. The obvious answer isn't always the answer. 😈</p>
+  </div>
+ </div>
+</section>
+
+<!-- 5: Romantic four-stage quiz -->
+<section class="screen hidden" id="s5">
+ <div class="card fade quiz-garden">
+  <span class="flower f1">🌹</span><span class="flower f2">🌷</span>
+  <span class="flower f3">🌸</span><span class="flower f4">💐</span>
+  <span class="vine v1">🌿</span><span class="vine v2">🌿</span>
+
+  <div class="quiz-content">
+   <img class="cat-gif" src="funny_cat_quiz.gif" alt="Funny animated cat">
+   <p class="cat-caption">Your tiny emotional-support cat is ready for the questions. 🐱🌹</p>
+   <span class="chapter" id="chapter">Chapter I · Her Eyes</span>
+   <div class="rose-divider">🌹 🌸 🌹</div>
+   <div class="progress"><div id="quizBar"></div></div>
+
+   <div class="quiz-question">
+    <p class="muted">A little question from Papa...</p>
+    <h2 id="question"></h2>
+   </div>
+
+   <div id="answers"></div>
+   <p id="choiceMessage" class="muted"></p>
+  </div>
+ </div>
+</section>
+
+<!-- 6: Beauty certification -->
+<section class="screen hidden" id="s6">
+ <div class="card fade vault" id="beautyVault">
+  <span class="vault-flower vf1">🌹</span>
+  <span class="vault-flower vf2">🌷</span>
+  <span class="vault-flower vf3">🌸</span>
+  <span class="vault-flower vf4">💐</span>
+
+  <div class="vault-content">
+   <div class="crown">👑</div>
+   <span class="chapter">Final Verification</span>
+   <h2>One Very Important Question</h2>
+   <div class="clue">
+    <p>Before I unlock your surprise, I need you to confirm one undeniable fact:</p>
+    <p class="reveal"><b>Are you the most beautiful girl in the world?</b> ❤️</p>
+   </div>
+   <button onclick="acceptBeauty()">YES, I ACCEPT 👑</button>
+   <button id="beautyNo" class="secondary" onmouseenter="denyBeauty()">NO, I'M NOT 😌</button>
+   <p id="beautyMsg" class="muted"></p>
+ </div>
+ </div>
+</section>
+
+<!-- 7: Cinematic reveal -->
+<section class="screen hidden" id="s7">
+ <div class="card fade rose-bg">
+  <span class="rose-corner rc1">🌹</span><span class="rose-corner rc2">🌹</span>
+  <span class="rose-corner rc3">🌹</span><span class="rose-corner rc4">🌹</span>
+  <div class="rose-content">
+   <div class="rose-crown">👑</div>
+   <p class="chapter">A letter from Papa</p>
+   <h1 class="rose-title">For Hauwa Saidu</h1>
+   <div class="rose-rule">🌹 🌹 🌹</div>
+   <p class="reveal">My Oumri. My beautiful girl. ❤️</p>
+
+   <div class="memory-book">
+    <p class="chapter">Our little memories</p>
+    <div class="memory-grid">
+     <div class="memory-card"><div class="tape"></div><img src="photo1.jpg" alt="Holding Hands🥰"><div class="memory-caption">A moment I'll always keep ❤️</div><span class="mini-rose">🌹</span></div>
+     <div class="memory-card"><div class="tape"></div><img src="photo2.jpg" alt="My Girl😍"><div class="memory-caption">One of my favorite views 🌷</div><span class="mini-rose">🌹</span></div>
+     <div class="memory-card"><div class="tape"></div><img src="photo3.jpg" alt="Android Camera 😅😂 But"><div class="memory-caption">A memory worth smiling about 🌸</div><span class="mini-rose">🌹</span></div>
+     <div class="memory-card"><div class="tape"></div><img src="photo4.jpg" alt="My wife Indeed😌"><div class="memory-caption">And many more to come 💐</div><span class="mini-rose">🌹</span></div>
+    </div>
+   </div>
+
+   <div class="envelope">
+    <div class="letter-paper">
+     <div class="letter-seal">🌹</div>
+     <p class="letter-greeting">My dear Oumri</p>
+     <p>If I could gather every rose in the world and place them in front of you, I still don't think they would be enough to show you how beautiful you are.</p>
+     <p>I love your eyes the kind of eyes that can make me forget what I was about to say.but what makes you even more precious to me is your kind heart and the way you treat me.</p>
+     <p>You have a way of making ordinary moments feel special. Your smile, your little gestures, your kindness, and even the things you probably don't realize I notice I treasure them.</p>
+     <p><b>I love you geniunely</b>. 🌹 </p>
+     <p>Thank you for being you. Thank you for every smile, every conversation, every laugh, and every little piece of happiness you've brought into my life.</p>
+     <p>I hope whenever you look at these photos, you remember that there is someone who looks at you and thinks, <i>"How did I get this lucky?"</i></p>
+     <p>You are more than beautiful to me. You are someone I appreciate deeply, someone whose heart I value, and someone who means far more to me than a website could ever explain.</p>
+     <p style="text-align:center;font-size:1.45rem"><b>My Oumri, you are loved. You are appreciated. You are unforgettable. ❤️</b></p>
+     <p class="signature">Yours Forever <br><b>elmusty</b><br>Your Papa 🌹</p>
+    </div>
+   </div>
+
+   <button onclick="more()">😺 wait wanna check it out who knows maybe theres more... 👀</button>
+   <div id="more" class="hidden fade">
+    <div class="rose-rule">🌹 🌹 🌹 🌹 🌹</div>
+    <p class="reveal">There is.</p>
+    <p>Whenever you wonder whether you matter to me...</p>
+    <p class="reveal"><b> you will find me in your heart.</b></p>
+    <p>And remember: you are loved, appreciated, and deeply special to me. ❤️</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<script>
+
+(function(){
+ const fill=document.getElementById('loadFill'), text=document.getElementById('loadText');
+ const messages=['Gathering roses, memories and a little courage. ❤️','Choosing the prettiest flowers for you... 🌹','Hiding a few secrets along the way... 👀','Almost ready, beautiful...','One last rose for you. 🌹'];
+ let p=0;
+ const timer=setInterval(()=>{
+   p+=2;
+   if(fill) fill.style.width=p+'%';
+   if(text) text.textContent=messages[Math.min(Math.floor(p/20),messages.length-1)];
+   if(p>=100){clearInterval(timer);setTimeout(()=>{if(typeof show==='function')show('s1')},550);}
+ },100);
+})();
+
+const music=document.getElementById('music');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ scrollTo({top:0,behavior:'smooth'});
+}
+
+function start(){
+ music.play().catch(()=>{});
+ show('s2');
+}
+
+function lookAgain(){
+ const msg=document.getElementById('privacyMsg');
+ msg.textContent='Good. Take your time... I can wait. 😌';
+ setTimeout(()=>{msg.textContent='Okay... ready when you are. ❤️'},1800);
+}
+
+function beginCountdown(){
+ show('s2');
+ const card=document.querySelector('#s2 .card');
+ card.innerHTML=`
+   <div class="big">❤️</div>
+   <p class="muted">Private access confirmed.</p>
+   <p>Starting objects😂...</p>
+   <div id="count">3</div>
+   <p>Do not panic. 😌</p>`;
+ let n=3;
+ const timer=setInterval(()=>{
+   n--;
+   const count=document.getElementById('count');
+   if(count) count.textContent=n;
+   if(n===0){
+     clearInterval(timer);
+     setTimeout(runTerminal,500);
+   }
+ },900);
+}
+
+async function runTerminal(){
+ show('s3');
+ const box=document.getElementById('terminal');
+ if(!box) return;
+ const lines=[
+  '> booting OUMRI.EXE...',
+  '> scanning heart...',
+  '> result: Special',
+  '> checking kindness...',
+  '> result: 100%',
+  '> checking memories...',
+  '> confirmed ❤️',
+  '> identity confirmed: HAUWA SAIDU',
+  '> warning: user is extremely loved and beautiful.'
+ ];
+ box.innerHTML='';
+ for(const line of lines){
+   const p=document.createElement('div');
+   p.textContent=line;box.appendChild(p);
+   await sleep(500);
+ }
+ document.getElementById('terminalBtn').classList.remove('hidden');
+}
+
+function showPasswordVault(){
+ show('s4');
+ setTimeout(typePasswordClue,150);
+}
+
+let passwordAttempts=0;
+
+function typePasswordClue(){
+ const clue=' Whats the most beautiful moment you think we ever had 😉...';
+ const el=document.getElementById('passwordClue');
+ let i=0;
+ el.textContent='';
+ const timer=setInterval(()=>{
+   el.textContent+=clue[i++];
+   if(i>=clue.length) clearInterval(timer);
+ },45);
+}
+
+function checkPass(){
+ const v=document.getElementById('pass').value.trim().toLowerCase();
+ const err=document.getElementById('err');
+ if(['first kiss','our first kiss','firstkiss'].includes(v)){
+   err.textContent='💗 Love Vault unlocked.';
+   setTimeout(()=>{q=0;show('s5');loadQuestion();},650);
+ }else{
+   passwordAttempts++;
+   const messages=[
+    'Hmm... the vault is pretending not to know you. 😏',
+    'Close... but the roses say you can do better. 🌹',
+    'The clue is about the beginning of something beautiful... 👀',
+    'Okay, now you are making the vault blush. 😂',
+    'One more thought: our first kiss. 💋'
+   ];
+   err.textContent=messages[Math.min(passwordAttempts-1,messages.length-1)];
+   document.getElementById('pass').value='';
+ }
+}
+
+let q=0;
+const qs=[
+ {
+  chapter:'Chapter I · Her Eyes',
+  t:'What is the little thing about you that papa admires most about yout you and cant help but mention',
+  a:[
+   ['Her eyes 👀','Those eyes have a special place in my heart.'],
+   ['Her beauty ✨','Beautiful is an understatement when it comes to you.'],
+   ['Her smile 😊','Your smile can change the whole mood of my day.'],
+   ['Everything about her 🥹','Okay... you found the dangerous answer. I love it all.']
+  ]
+ },
+ {
+  chapter:'Chapter II · Her Heart',
+  t:'What is something I treasure most about you and i cant help but mention?',
+  a:[
+   ['Your kind heart ❤️','The kindness you show me means more than you know.'],
+   ['The way you treat me 🤍','You make me feel cared for, and I never take that for granted.'],
+   ['Your little gestures 🌷','It is the little things that make you unforgettable.'],
+   ['All of you 💕','That answer sounds suspiciously like the one I would choose.']
+  ]
+ },
+ {
+  chapter:'Chapter III · Our Memories',
+  t:'Which memory would I happily keep forever?',
+  a:[
+   ['Our first meet 💋','That moment has a permanent place in my heart.'],
+   ['Our first meeting 🌸','The beginning of our story will always be special.'],
+   ['Our conversations 🌙','Some of my favorite moments are simply talking with you.'],
+   ['Every moment with you 💐','Honestly? That one is impossible to argue with.']
+  ]
+ },
+ {
+  chapter:'Chapter IV · My Love',
+  t:'So... what does Oumri mean to me?',
+  a:[
+   ['Someone incredibly special ❤️','Exactly. And probably even more than that.'],
+   ['My Oumri 🌹','Now you are speaking my language.'],
+   ['Someone I deeply appreciate 💗','You deserve to know how much you mean to me.'],
+   ['A huge part of my heart 🥹','That answer just made this whole website worth it.']
+  ]
+ }
+];
+
+function loadQuestion(){
+ const x=qs[q];
+ document.getElementById('chapter').textContent=x.chapter;
+ document.getElementById('question').textContent=x.t;
+ document.getElementById('answers').innerHTML='';
+ document.getElementById('choiceMessage').textContent='';
+ x.a.forEach((item,i)=>{
+  const b=document.createElement('button');
+  b.className='quiz-answer';
+  b.textContent=item[0];
+  b.onclick=()=>answer(i);
+  document.getElementById('answers').appendChild(b);
+ });
+ document.getElementById('quizBar').style.width=(q/qs.length*100)+'%';
+}
+
+function answer(i){
+ const msg=qs[q].a[i][1];
+ document.getElementById('choiceMessage').textContent=msg;
+ document.querySelector('.quiz-garden').classList.remove('bloom');
+ void document.querySelector('.quiz-garden').offsetWidth;
+ document.querySelector('.quiz-garden').classList.add('bloom');
+ for(let k=0;k<5;k++) setTimeout(makePetal,k*100);
+
+ q++;
+ setTimeout(()=>{
+   if(q>=qs.length){
+     document.getElementById('quizBar').style.width='100%';
+     show('s6');
+   }else{
+     loadQuestion();
+   }
+ },1100);
+}
+
+function makePetal(){
+ const p=document.createElement('div');
+ p.className='petal';
+ p.textContent=['🌹','🌸','🌷','💮','🌺'][Math.floor(Math.random()*5)];
+ p.style.left=Math.random()*100+'vw';
+ p.style.fontSize=(14+Math.random()*20)+'px';
+ p.style.animationDuration=(4+Math.random()*4)+'s';
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),8500);
+}
+
+function runAway(){
+ const b=document.getElementById('runaway');
+ b.style.transform=`translate(${Math.random()*260-130}px,${Math.random()*140-70}px)`;
+}
+function denyBeauty(){
+ const b=document.getElementById('beautyNo');
+ const msg=document.getElementById('beautyMsg');
+ const texts=[
+  'That answer has been rejected by Papa\'s court. 😂',
+  'Nice try. The roses disagree. 🌹',
+  'The button is getting nervous now... 😭',
+  'We both know you cannot escape this one. 😌❤️'
+ ];
+ const index=Math.min((window.noTries=(window.noTries||0)+1)-1,texts.length-1);
+ msg.textContent=texts[index];
+ b.style.transform=`translate(${Math.random()*180-90}px,${Math.random()*90-45}px)`;
+}
+
+function acceptBeauty(){
+ const card=document.getElementById('beautyVault');
+ card.classList.add('cert');
+ card.innerHTML=`
+  <div class="vault-content">
+   <div class="crown">👑</div>
+   <p class="chapter">CERTIFICATION COMPLETE</p>
+   <h1>Hauwa Saidu</h1>
+   <p class="reveal"><b>OFFICIALLY CERTIFIED</b></p>
+   <div class="clue">
+    <p style="font-size:1.45rem"><b>The Most Beautiful Girl In The World</b> ❤️</p>
+    <p class="muted">According to one extremely biased Papa. 😌</p>
+   </div>
+   <p>Now that we've settled that very important matter...</p>
+   <button onclick="finalReveal()">OPEN YOUR SURPRISE 💐</button>
+  </div>`;
+ for(let i=0;i<22;i++)setTimeout(makePetal,i*70);
+}
+
+function finalReveal(){
+ show('s7');music.play().catch(()=>{});
+ for(let i=0;i<25;i++)setTimeout(makeHeart,i*90);
+ for(let i=0;i<40;i++)setTimeout(makeRosePetal,i*70);
+};
+ for(let i=0;i<25;i++)setTimeout(makeHeart,i*90);
+
+function more(){
+ document.getElementById('more').classList.remove('hidden');
+ for(let i=0;i<12;i++)setTimeout(makeHeart,i*100);
+ for(let i=0;i<25;i++)setTimeout(makeRosePetal,i*70);
+}
+function makeHeart(){
+ const h=document.createElement('div');h.className='heart';
+ h.textContent=['❤️','💕','💗','💖','💘'][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=14+Math.random()*26+'px';
+ h.style.animationDuration=5+Math.random()*5+'s';
+ document.getElementById('hearts').appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+function stars(){
+ const s=document.getElementById('stars');
+ for(let i=0;i<90;i++){
+  const x=document.createElement('i');x.className='star';
+  x.style.left=Math.random()*100+'vw';x.style.top=Math.random()*100+'vh';
+  x.style.animationDelay=Math.random()*2+'s';s.appendChild(x);
+ }
+}
+stars();
+
+let progress=0;
+const loadBar=document.getElementById('loadBar'),loadText=document.getElementById('loadText');
+const messages=['Preparing something special...','Collecting memories...','Checking heart rate...','Almost ready...','Wait... this is getting suspicious.'];
+const loader=setInterval(()=>{
+ progress+=5;loadBar.style.width=progress+'%';
+ loadText.textContent=messages[Math.min(Math.floor(progress/22),messages.length-1)];
+ if(progress>=100){
+  clearInterval(loader);setTimeout(()=>show('s1'),700);
+ }
+},130);
+
+function makeRosePetal(){
+ const p=document.createElement('div');
+ p.className='rose-petal';
+ p.textContent=['🌹','🌸','🌷','💮'][Math.floor(Math.random()*4)];
+ p.style.left=Math.random()*100+'vw';
+ p.style.fontSize=(14+Math.random()*25)+'px';
+ p.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),11000);
+}
+
+</script>
+</body>
+</html>
